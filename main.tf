@@ -10,5 +10,15 @@ resource "azurerm_data_factory_linked_service_azure_search" "data_factory_linked
   description              = each.value.description
   integration_runtime_name = each.value.integration_runtime_name
   parameters               = each.value.parameters
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
